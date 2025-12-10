@@ -124,3 +124,5 @@ update_compile_order -fileset sources_1
 close [ open C:/Users/carlo/OneDrive/Escritorio/repositorio_github/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/pruebaaa.vhd w ]
 add_files C:/Users/carlo/OneDrive/Escritorio/repositorio_github/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/pruebaaa.vhd
 update_compile_order -fileset sources_1
+exit
+INFO: [Common 17-206] Exiting Vivado at Wed Dec 10 12:31:40 2025...
