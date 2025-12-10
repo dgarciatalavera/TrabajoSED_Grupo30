@@ -1,0 +1,18 @@
+!SESSION 2025-12-10 11:45:47.515 -----------------------------------------------
+eclipse.buildId=Version 1.17.0
+java.version=21.0.3
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=es_ES
+Command-line arguments:  -os win32 -ws win32 -arch x86_64
+
+!ENTRY com.st.stm32cube.ide.mcu.informationcenter 4 4 2025-12-10 11:46:58.827
+!MESSAGE CubeMX plugin appears to be active, Log4j initialization might be too late.
+
+!ENTRY com.st.stm32cube.ide.mcu.informationcenter 1 1 2025-12-10 11:46:58.840
+!MESSAGE Log4j2 initialized with config file E:\RepositorioGithubSED\TrabajoSED\TrabajoMicros\.metadata\.log4j2.xml
+
+!ENTRY com.st.stm32cube.ide.mcu.ide 1 1 2025-12-10 11:47:51.253
+!MESSAGE Started RMI Server, listening on port 41337
+
+!ENTRY org.eclipse.cdt.core 1 0 2025-12-10 11:50:28.124
+!MESSAGE Indexed 'SimonDice' (34 sources, 100 headers) in 8.66 sec: 7,752 declarations; 50,654 references; 0 unresolved inclusions; 1 syntax errors; 2 unresolved names (0.0034%)
