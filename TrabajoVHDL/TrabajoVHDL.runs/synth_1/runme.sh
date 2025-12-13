@@ -25,7 +25,7 @@ else
 fi
 export LD_LIBRARY_PATH
 
-HD_PWD='E:/Repositoriodegithubbbb/TrabajoSED_FPGA/TrabajoVHDL/TrabajoVHDL.runs/synth_1'
+HD_PWD='E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.runs/synth_1'
 cd "$HD_PWD"
 
 HD_LOG=runme.log

@@ -4,7 +4,7 @@
 
 set TIME_start [clock seconds] 
 namespace eval ::optrace {
-  variable script "E:/Repositoriodegithubbbb/TrabajoSED_FPGA/TrabajoVHDL/TrabajoVHDL.runs/synth_1/top.tcl"
+  variable script "E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.runs/synth_1/top.tcl"
   variable category "vivado_synth"
 }
 
@@ -70,27 +70,26 @@ proc create_report { reportName command } {
   }
 }
 OPTRACE "synth_1" START { ROLLUP_AUTO }
-set_param chipscope.maxJobs 2
 OPTRACE "Creating in-memory project" START { }
 create_project -in_memory -part xc7a100tcsg324-1
 
 set_param project.singleFileAddWarning.threshold 0
 set_param project.compositeFile.enableAutoGeneration 0
 set_param synth.vivado.isSynthRun true
-set_property webtalk.parent_dir E:/Repositoriodegithubbbb/TrabajoSED_FPGA/TrabajoVHDL/TrabajoVHDL.cache/wt [current_project]
-set_property parent.project_path E:/Repositoriodegithubbbb/TrabajoSED_FPGA/TrabajoVHDL/TrabajoVHDL.xpr [current_project]
+set_property webtalk.parent_dir E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.cache/wt [current_project]
+set_property parent.project_path E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.xpr [current_project]
 set_property default_lib xil_defaultlib [current_project]
 set_property target_language Verilog [current_project]
 set_property board_part digilentinc.com:nexys4_ddr:part0:1.1 [current_project]
-set_property ip_output_repo e:/Repositoriodegithubbbb/TrabajoSED_FPGA/TrabajoVHDL/TrabajoVHDL.cache/ip [current_project]
+set_property ip_output_repo e:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.cache/ip [current_project]
 set_property ip_cache_permissions {read write} [current_project]
 OPTRACE "Creating in-memory project" END { }
 OPTRACE "Adding files" START { }
 read_vhdl -library xil_defaultlib {
-  E:/Repositoriodegithubbbb/TrabajoSED_FPGA/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/EDGEDTCTR.vhd
-  E:/Repositoriodegithubbbb/TrabajoSED_FPGA/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/FSM.vhd
-  E:/Repositoriodegithubbbb/TrabajoSED_FPGA/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/SYNCHRNZR.vhd
-  E:/Repositoriodegithubbbb/TrabajoSED_FPGA/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/top.vhd
+  E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/EDGEDTCTR.vhd
+  E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/FSM.vhd
+  E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/SYNCHRNZR.vhd
+  E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/top.vhd
 }
 OPTRACE "Adding files" END { }
 # Mark all dcp files as not used in implementation to prevent them from being
@@ -101,10 +100,12 @@ OPTRACE "Adding files" END { }
 foreach dcp [get_files -quiet -all -filter file_type=="Design\ Checkpoint"] {
   set_property used_in_implementation false $dcp
 }
-read_xdc E:/Repositoriodegithubbbb/TrabajoSED_FPGA/TrabajoVHDL/TrabajoVHDL.srcs/constrs_1/imports/XILINX/Nexys4DDR_Master.xdc
-set_property used_in_implementation false [get_files E:/Repositoriodegithubbbb/TrabajoSED_FPGA/TrabajoVHDL/TrabajoVHDL.srcs/constrs_1/imports/XILINX/Nexys4DDR_Master.xdc]
+read_xdc E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/constrs_1/imports/XILINX/Nexys4DDR_Master.xdc
+set_property used_in_implementation false [get_files E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/constrs_1/imports/XILINX/Nexys4DDR_Master.xdc]
 
 set_param ips.enableIPCacheLiteLoad 1
+
+read_checkpoint -auto_incremental -incremental E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/utils_1/imports/synth_1/top.dcp
 close [open __synthesis_is_running__ w]
 
 OPTRACE "synth_design" START { }

@@ -1,3 +1,6 @@
+
+-- genera un pulso de 1 ciclo cuando detecta un flanco de subida en SYNCIN
+
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 

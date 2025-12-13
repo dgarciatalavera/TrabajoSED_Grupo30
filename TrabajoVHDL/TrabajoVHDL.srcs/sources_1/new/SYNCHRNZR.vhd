@@ -1,3 +1,6 @@
+
+-- lleva la señal del botón al dominio de CLK para evitar metaestabilidad
+
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 
