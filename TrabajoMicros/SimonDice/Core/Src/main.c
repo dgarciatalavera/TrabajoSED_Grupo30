@@ -47,8 +47,8 @@ volatile uint8_t flag=0;
 volatile uint8_t num_botones=0;
 volatile uint8_t flag_correcta=0;
 volatile uint8_t flag_incorrecta=0;
-uint8_t simon_secuencia[Lenght_sec];
-uint8_t jugador_secuencia[Lenght_sec];
+uint8_t secuencia_simon[Lenght_sec];
+uint8_t secuencia_jugador[Lenght_sec];
 volatile uint8_t timer_flag = 0;
 uint16_t time_elapsed = 0;
 uint16_t valor;
@@ -69,6 +69,46 @@ int Comprobar_entrada_jugador(uint16_t time_limit,uint16_t Length_sec);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim1)
+{
+    if (htim1->Instance == TIM1)
+    {
+        timer_flag = 1;
+        time_elapsed++;
+    }
+}
+
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin){
+	uint32_t tiempo = HAL_GetTick();
+	static uint32_t tiempo_ultima_int = 0;
+	if (flag == 1) {
+		        return;
+		    }
+	if ((tiempo - tiempo_ultima_int) < 50)
+	{
+		        return;
+}
+
+	if (GPIO_Pin == GPIO_PIN_12) {
+		        secuencia_jugador[num_botones] = 0;
+		        HAL_GPIO_WritePin(GPIOD, GPIO_PIN_12, GPIO_PIN_SET);
+	}
+		        else if (GPIO_Pin == GPIO_PIN_13) {
+			        secuencia_jugador[num_botones] = 1;
+			        HAL_GPIO_WritePin(GPIOD, GPIO_PIN_13, GPIO_PIN_SET);
+		        }
+		        else if (GPIO_Pin == GPIO_PIN_14) {
+			        secuencia_jugador[num_botones] = 2;
+			        HAL_GPIO_WritePin(GPIOD, GPIO_PIN_14, GPIO_PIN_SET);}
+		        else if (GPIO_Pin == GPIO_PIN_15) {
+			        secuencia_jugador[num_botones] = 3;
+			        HAL_GPIO_WritePin(GPIOD, GPIO_PIN_15, GPIO_PIN_SET);}
+	num_botones++;
+}
+
+
+
+
 
 /* USER CODE END 0 */
 
