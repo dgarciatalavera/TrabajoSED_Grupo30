@@ -47,8 +47,8 @@ volatile uint8_t flag=0;
 volatile uint8_t num_botones=0;
 volatile uint8_t flag_correcta=0;
 volatile uint8_t flag_incorrecta=0;
-uint8_t secuencia_simon[Lenght_sec];
-uint8_t secuencia_jugador[Lenght_sec];
+uint8_t secuencia_simon[Long_sec];
+uint8_t secuencia_jugador[Long_sec];
 volatile uint8_t timer_flag = 0;
 uint16_t time_elapsed = 0;
 uint16_t valor;
@@ -64,7 +64,7 @@ void Nivel_1(void);
 void Nivel_2(void);
 void Nivel_3(void);
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim);
-int Comprobar_entrada_jugador(uint16_t time_limit,uint16_t Length_sec);
+int Comprobar_entrada_jugador(uint16_t time_limit,uint16_t Long_sec);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -106,7 +106,76 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin){
 	num_botones++;
 }
 
+uint16_t Leer_Valor_CAD(void)
+{
+    HAL_ADC_Start(&hadc1);
+    if(HAL_ADC_PollForConversion(&hadc1, HAL_MAX_DELAY)==HAL_OK);
+    {
+    value = HAL_ADC_GetValue(&hadc1);
+    }
+    HAL_ADC_Stop(&hadc1);
+    return value;
+}
 
+uint8_t Elegir_nivel(uint16_t Valor_cad)
+{
+    uint16_t range = 4095 / 3;
+    if (Valor_cad < range) {
+        return 1;
+    } else if (Valor_cad < range * 2) {
+        return 2;
+    } else if (adc_value < range * 3) {
+        return 3;
+    }
+}
+
+void Generar_secuenciar_y_mostrar_nivel_1(void)
+{
+    srand(HAL_GetTick());
+    for (int j= 0; j < 3; j++) {
+        secuencia_simon[j] = rand() % 3+1;
+    }
+    flag=1;
+        for (int i = 0; i < 3; i++) {
+            HAL_GPIO_WritePin(GPIOD, 1 << (sequence[i] + 12), GPIO_PIN_SET);
+            HAL_Delay(1000);
+            HAL_GPIO_WritePin(GPIOD, 1 << (sequence[i] + 12), GPIO_PIN_RESET);
+            HAL_Delay(500);
+        }
+        flag=0;
+}
+
+void Generar_secuenciar_y_mostrar_nivel_2(void)
+{
+    srand(HAL_GetTick());
+    for (int j= 0; j < 5; j++) {
+        secuencia_simon[j] = rand() % 3+1;
+    }
+    flag=1;
+        for (int i = 0; i < 5; i++) {
+            HAL_GPIO_WritePin(GPIOD, 1 << (sequence[i] + 12), GPIO_PIN_SET);
+            HAL_Delay(700);
+            HAL_GPIO_WritePin(GPIOD, 1 << (sequence[i] + 12), GPIO_PIN_RESET);
+            HAL_Delay(400);
+        }
+        flag=0;
+}
+
+void Generar_secuenciar_y_mostrar_nivel_3(void)
+{
+    srand(HAL_GetTick());
+    for (int j= 0; j < 6; j++) {
+        secuencia_simon[j] = rand() % 3+1;
+    }
+    flag=1;
+        for (int i = 0; i < 6; i++) {
+            HAL_GPIO_WritePin(GPIOD, 1 << (sequence[i] + 12), GPIO_PIN_SET);
+            HAL_Delay(500);
+            HAL_GPIO_WritePin(GPIOD, 1 << (sequence[i] + 12), GPIO_PIN_RESET);
+            HAL_Delay(200);
+        }
+        flag=0;
+}
 
 
 
