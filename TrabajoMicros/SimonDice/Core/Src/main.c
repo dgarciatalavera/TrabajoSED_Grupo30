@@ -223,15 +223,15 @@ void Nivel_1_Jugar(void) {
     	}
 
     	Generar_secuenciar_y_mostrar_nivel_1();
-        if (Comprobar_entrada_jugador(300,3)) {
+        if (Comprobar_entrada_jugador(300,4)) {
             if (Secuencia_Comprobar()) {
 
             	flag_correcto=1;
                 for (int i = 0; i < 3; i++) {
                     HAL_GPIO_WritePin(GPIOD, GPIO_PIN_12 | GPIO_PIN_13 | GPIO_PIN_14 | GPIO_PIN_15, GPIO_PIN_SET);
-                    HAL_Delay(200);
+                    HAL_Delay(300);
                     HAL_GPIO_WritePin(GPIOD, GPIO_PIN_12 | GPIO_PIN_13 | GPIO_PIN_14 | GPIO_PIN_15, GPIO_PIN_RESET);
-                    HAL_Delay(1000);
+                    HAL_Delay(1500);
 
                 }
             } else {
@@ -239,18 +239,112 @@ void Nivel_1_Jugar(void) {
             	flag_incorrecto=1;
                 for (int i = 0; i < 3; i++) {
                     HAL_GPIO_WritePin(GPIOD, GPIO_PIN_12 | GPIO_PIN_13, GPIO_PIN_SET);
-                    HAL_Delay(100);
+                    HAL_Delay(200);
                     HAL_GPIO_WritePin(GPIOD, GPIO_PIN_12 | GPIO_PIN_13, GPIO_PIN_RESET);
-                    HAL_Delay(100);
+                    HAL_Delay(200);
                 }
             }
         }
 				else {
 				for (int i = 0; i < 3; i++) {
                     HAL_GPIO_WritePin(GPIOD, GPIO_PIN_12 | GPIO_PIN_13, GPIO_PIN_SET);
-                    HAL_Delay(100);
+                    HAL_Delay(200);
                     HAL_GPIO_WritePin(GPIOD, GPIO_PIN_12 | GPIO_PIN_13, GPIO_PIN_RESET);
-                    HAL_Delay(100);
+                    HAL_Delay(200);
+                }
+            }
+        HAL_Delay(2000);
+				break;
+    }
+}
+
+void Nivel_2_Jugar(void) {
+
+	 HAL_GPIO_WritePin(GPIOD, GPIO_PIN_12 | GPIO_PIN_13, GPIO_PIN_RESET);
+	HAL_Delay(600);
+    while (1)
+    {
+    	for (int i = 0; i < 6; i++) {
+    	    secuencia_simon[i] = 0;
+    	    secuencia_jugador[i]=0;
+    	}
+
+    	Generar_secuenciar_y_mostrar_nivel_2();
+        if (Comprobar_entrada_jugador(200,5)) {
+            if (Secuencia_Comprobar()) {
+
+            	flag_correcto=1;
+                for (int i = 0; i < 3; i++) {
+                    HAL_GPIO_WritePin(GPIOD, GPIO_PIN_12 | GPIO_PIN_13 | GPIO_PIN_14 | GPIO_PIN_15, GPIO_PIN_SET);
+                    HAL_Delay(300);
+                    HAL_GPIO_WritePin(GPIOD, GPIO_PIN_12 | GPIO_PIN_13 | GPIO_PIN_14 | GPIO_PIN_15, GPIO_PIN_RESET);
+                    HAL_Delay(1500);
+
+                }
+            } else {
+
+            	flag_incorrecto=1;
+                for (int i = 0; i < 3; i++) {
+                    HAL_GPIO_WritePin(GPIOD, GPIO_PIN_12 | GPIO_PIN_13, GPIO_PIN_SET);
+                    HAL_Delay(200);
+                    HAL_GPIO_WritePin(GPIOD, GPIO_PIN_12 | GPIO_PIN_13, GPIO_PIN_RESET);
+                    HAL_Delay(200);
+                }
+            }
+        }
+				else {
+				for (int i = 0; i < 3; i++) {
+                    HAL_GPIO_WritePin(GPIOD, GPIO_PIN_12 | GPIO_PIN_13, GPIO_PIN_SET);
+                    HAL_Delay(200);
+                    HAL_GPIO_WritePin(GPIOD, GPIO_PIN_12 | GPIO_PIN_13, GPIO_PIN_RESET);
+                    HAL_Delay(200);
+                }
+            }
+        HAL_Delay(2000);
+				break;
+    }
+}
+
+void Nivel_3_Jugar(void) {
+
+	 HAL_GPIO_WritePin(GPIOD, GPIO_PIN_12 | GPIO_PIN_13 | GPIO_PIN_14, GPIO_PIN_RESET);
+	HAL_Delay(600);
+    while (1)
+    {
+    	for (int i = 0; i < 6; i++) {
+    	    secuencia_simon[i] = 0;
+    	    secuencia_jugador[i]=0;
+    	}
+
+    	Generar_secuenciar_y_mostrar_nivel_2();
+        if (Comprobar_entrada_jugador(150,7)) {
+            if (Secuencia_Comprobar()) {
+
+            	flag_correcto=1;
+                for (int i = 0; i < 3; i++) {
+                    HAL_GPIO_WritePin(GPIOD, GPIO_PIN_12 | GPIO_PIN_13 | GPIO_PIN_14 | GPIO_PIN_15, GPIO_PIN_SET);
+                    HAL_Delay(300);
+                    HAL_GPIO_WritePin(GPIOD, GPIO_PIN_12 | GPIO_PIN_13 | GPIO_PIN_14 | GPIO_PIN_15, GPIO_PIN_RESET);
+                    HAL_Delay(1500);
+
+                }
+            } else {
+
+            	flag_incorrecto=1;
+                for (int i = 0; i < 3; i++) {
+                    HAL_GPIO_WritePin(GPIOD, GPIO_PIN_12 | GPIO_PIN_13, GPIO_PIN_SET);
+                    HAL_Delay(200);
+                    HAL_GPIO_WritePin(GPIOD, GPIO_PIN_12 | GPIO_PIN_13, GPIO_PIN_RESET);
+                    HAL_Delay(200);
+                }
+            }
+        }
+				else {
+				for (int i = 0; i < 3; i++) {
+                    HAL_GPIO_WritePin(GPIOD, GPIO_PIN_12 | GPIO_PIN_13, GPIO_PIN_SET);
+                    HAL_Delay(200);
+                    HAL_GPIO_WritePin(GPIOD, GPIO_PIN_12 | GPIO_PIN_13, GPIO_PIN_RESET);
+                    HAL_Delay(200);
                 }
             }
         HAL_Delay(2000);
@@ -272,7 +366,7 @@ int main(void)
 {
 
   /* USER CODE BEGIN 1 */
-
+    uint8_t Nivel_predeterminado = 1;
   /* USER CODE END 1 */
 
   /* MCU Configuration--------------------------------------------------------*/
@@ -293,6 +387,7 @@ int main(void)
 
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
+  MX_TIM1_Init();
   /* USER CODE BEGIN 2 */
 
   /* USER CODE END 2 */
