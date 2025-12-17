@@ -1,6 +1,5 @@
 Trabajo SED
 =======
-# Trabajo SED
 
 ## 🚀 Ascensor VHDL
 
