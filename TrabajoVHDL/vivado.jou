@@ -1,86 +1,42 @@
 #-----------------------------------------------------------
-<<<<<<< HEAD
-# Vivado v2024.1 (64-bit)
-# SW Build 5076996 on Wed May 22 18:37:14 MDT 2024
-# IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
-# SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
-# Start of session at: Wed Dec 10 12:11:42 2025
-# Process ID: 8424
-# Current directory: C:/Users/carlo/OneDrive/Escritorio/repositorio_github/TrabajoSED_Grupo30/TrabajoVHDL
-# Command line: vivado.exe -gui_launcher_event rodinguilauncherevent11944 C:\Users\carlo\OneDrive\Escritorio\repositorio_github\TrabajoSED_Grupo30\TrabajoVHDL\TrabajoVHDL.xpr
-# Log file: C:/Users/carlo/OneDrive/Escritorio/repositorio_github/TrabajoSED_Grupo30/TrabajoVHDL/vivado.log
-# Journal file: C:/Users/carlo/OneDrive/Escritorio/repositorio_github/TrabajoSED_Grupo30/TrabajoVHDL\vivado.jou
-# Running On        :DESKTOP-0AKG4GB
-# Platform          :Windows Server 2016 or Windows 10
-# Operating System  :19045
-# Processor Detail  :Intel(R) Core(TM) i5-1035G1 CPU @ 1.00GHz
-# CPU Frequency     :1190 MHz
-# CPU Physical cores:4
-# CPU Logical cores :8
-# Host memory       :12663 MB
-# Swap memory       :1946 MB
-# Total Virtual     :14609 MB
-# Available Virtual :5559 MB
-#-----------------------------------------------------------
-start_gui
-open_project C:/Users/carlo/OneDrive/Escritorio/repositorio_github/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.xpr
-update_compile_order -fileset sources_1
-close [ open C:/Users/carlo/OneDrive/Escritorio/repositorio_github/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/pruebaaa.vhd w ]
-add_files C:/Users/carlo/OneDrive/Escritorio/repositorio_github/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/pruebaaa.vhd
-update_compile_order -fileset sources_1
-=======
 # Vivado v2023.1 (64-bit)
 # SW Build 3865809 on Sun May  7 15:05:29 MDT 2023
 # IP Build 3864474 on Sun May  7 20:36:21 MDT 2023
 # SharedData Build 3865790 on Sun May 07 13:33:03 MDT 2023
-# Start of session at: Wed Dec 17 10:35:46 2025
-# Process ID: 11992
+# Start of session at: Wed Dec 17 11:27:09 2025
+# Process ID: 7980
 # Current directory: E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL
-# Command line: vivado.exe -gui_launcher_event rodinguilauncherevent25204 E:\RepositorioGithub\TrabajoSED_Grupo30\TrabajoVHDL\TrabajoVHDL.xpr
+# Command line: vivado.exe -gui_launcher_event rodinguilauncherevent14844 E:\RepositorioGithub\TrabajoSED_Grupo30\TrabajoVHDL\TrabajoVHDL.xpr
 # Log file: E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/vivado.log
 # Journal file: E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL\vivado.jou
 # Running On: LAPTOP-2VIA804S, OS: Windows, CPU Frequency: 2096 MHz, CPU Physical cores: 8, Host memory: 7448 MB
 #-----------------------------------------------------------
-start_guopopen_project E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.xpupupdate_compile_order -fileset sources_close [ open E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/divisor_frecuencia.vhd w ]
-add_files E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/divisor_frecuencia.vhd
+start_gui
+create_project TrabajoVHDL_ascensor E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL_ascensor -part xc7a100tcsg324-1
+set_property board_part digilentinc.com:nexys4_ddr:part0:1.1 [current_project]
+file mkdir E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL_ascensor/TrabajoVHDL_ascensor.srcs/sources_1/new
+close [ open E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL_ascensor/TrabajoVHDL_ascensor.srcs/sources_1/new/top.vhd w ]
+add_files E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL_ascensor/TrabajoVHDL_ascensor.srcs/sources_1/new/top.vhd
+import_files -fileset constrs_1 -force -norecurse E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/constrs_1/imports/XILINX/Nexys4DDR_Master.xdc
 update_compile_order -fileset sources_1
-set_property is_enabled false [get_files  E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/divisor_frecuencia.vhd]
-close [ open E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/divisor_frecuencia.vhd w ]
-add_files E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/divisor_frecuencia.vhd
-set_property is_enabled true [get_files  E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/divisor_frecuencia.vhd]
+import_files -norecurse {E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/timer.vhd E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/button_decoder.vhd E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/top.vhd E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/FSM.vhd E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/counter.vhd E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/display7segmentos.vhd E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/EDGEDTCTR.vhd E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/gestor_luces.vhd E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/divisor_frecuencia.vhd E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/visualizador.vhd E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/SYNCHRNZR.vhd E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/Gestor_Entradas.vhd}
 update_compile_order -fileset sources_1
-reset_run synth_1
-launch_runs impl_1 -to_step write_bitstream -jobs 4
-wait_on_run impl_1
-<<<<<<< HEAD
-reset_run impl_1 -prev_step 
-launch_runs impl_1 -to_step write_bitstream -jobs 4
-wait_on_run impl_1
-reset_run synth_1
+export_ip_user_files -of_objects  [get_files E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL_ascensor/TrabajoVHDL_ascensor.srcs/sources_1/imports/new/top.vhd] -no_script -reset -force -quiet
+remove_files  E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL_ascensor/TrabajoVHDL_ascensor.srcs/sources_1/imports/new/top.vhd
+file delete -force E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL_ascensor/TrabajoVHDL_ascensor.srcs/sources_1/imports/new/top.vhd
+update_compile_order -fileset sources_1
+update_compile_order -fileset sources_1
 launch_runs impl_1 -to_step write_bitstream -jobs 4
 wait_on_run impl_1
 open_hw_manager
 connect_hw_server -allow_non_jtag
 open_hw_target
-set_property PROGRAM.FILE {E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.runs/impl_1/top.bit} [get_hw_devices xc7a100t_0]
+set_property PROGRAM.FILE {E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL_ascensor/TrabajoVHDL_ascensor.runs/impl_1/top.bit} [get_hw_devices xc7a100t_0]
 current_hw_device [get_hw_devices xc7a100t_0]
 refresh_hw_device -update_hw_probes false [lindex [get_hw_devices xc7a100t_0] 0]
 set_property PROBES.FILE {} [get_hw_devices xc7a100t_0]
 set_property FULL_PROBES.FILE {} [get_hw_devices xc7a100t_0]
-set_property PROGRAM.FILE {E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.runs/impl_1/top.bit} [get_hw_devices xc7a100t_0]
+set_property PROGRAM.FILE {E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL_ascensor/TrabajoVHDL_ascensor.runs/impl_1/top.bit} [get_hw_devices xc7a100t_0]
 program_hw_devices [get_hw_devices xc7a100t_0]
 refresh_hw_device [lindex [get_hw_devices xc7a100t_0] 0]
 close_hw_manager
-=======
-close [ open E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/display7segmentos.v w ]
-add_files E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/display7segmentos.v
-update_compile_order -fileset sources_1
-set_property file_type VHDL [get_files  E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/display7segmentos.v]
-export_ip_user_files -of_objects  [get_files E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/display7segmentos.v] -no_script -reset -force -quiet
-remove_files  E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/display7segmentos.v
-file delete -force E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/display7segmentos.v
-close [ open E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/display7segmentos.vhd w ]
-add_files E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL/TrabajoVHDL.srcs/sources_1/new/display7segmentos.vhd
-update_compile_order -fileset sources_1
->>>>>>> 4de6eb8d32382ee76c5509217ac528203f5e3525
->>>>>>> 3f290a07a868f5dd15f0455b8f3423edb498900e
