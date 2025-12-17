@@ -1,7 +1,3 @@
-
---Divisor de frecuencia: divide el reloj de entrada para generar un reloj más lento
-
-
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 

@@ -31,7 +31,7 @@ architecture Behavioral of Gestor_Entradas is
         );
     end component;
     
-    component button_decoder
+    component mapa_botones
         port(
             button : in std_logic_vector(3 downto 0);
             piso : out std_logic_vector(3 downto 0)
@@ -60,7 +60,7 @@ begin
         );
     end generate;
     
-    Inst_button_decoder: button_decoder port map
+    Inst_mapa_botones: mapa_botones port map
     (
         button => edge_out,
         piso => piso_out

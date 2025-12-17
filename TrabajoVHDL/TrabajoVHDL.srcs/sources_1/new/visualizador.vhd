@@ -4,7 +4,7 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 
-entity visualizer is
+entity visualizador is
     port(
         CLK : in std_logic;
         RESET : in std_logic;
@@ -14,11 +14,11 @@ entity visualizer is
         seven_seg : out std_logic_vector(6 downto 0);
         AN : out std_logic_vector(7 downto 0)
     );
-end visualizer;
+end visualizador;
 
-architecture Behavioral of visualizer is
+architecture Behavioral of visualizador is
 
-    component display_decoder
+    component gestor_luces
         port(
             motorDoor : in std_logic_vector(1 downto 0);
             FLOOR : in std_logic_vector(3 downto 0);
@@ -42,7 +42,7 @@ architecture Behavioral of visualizer is
     signal code : std_logic_vector(23 downto 0);
 begin
 
-    Inst_decoder: display_decoder port map
+    Inst_decoder: gestor_luces port map
     (
         motorDoor => motorDoor,
         FLOOR => FLOOR,
