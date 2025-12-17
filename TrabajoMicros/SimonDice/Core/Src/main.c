@@ -133,7 +133,7 @@ uint16_t Leer_Valor_CAD(void)
     HAL_ADC_Start(&hadc1);
     if(HAL_ADC_PollForConversion(&hadc1, HAL_MAX_DELAY)==HAL_OK);
     {
-    value = HAL_ADC_GetValue(&hadc1);
+    valor = HAL_ADC_GetValue(&hadc1);
     }
     HAL_ADC_Stop(&hadc1);
     return value;
@@ -146,7 +146,7 @@ uint8_t Elegir_nivel(uint16_t Valor_cad)
         return 1;
     } else if (Valor_cad < range * 2) {
         return 2;
-    } else if (adc_value < range * 3) {
+    } else if (Valor_cad < range * 3) {
         return 3;
     }
 }
@@ -191,9 +191,9 @@ void Generar_secuenciar_y_mostrar_nivel_3(void)
     }
     flag=1;
         for (int i = 0; i < 6; i++) {
-            HAL_GPIO_WritePin(GPIOD, 1 << (sequence[i] + 12), GPIO_PIN_SET);
+            HAL_GPIO_WritePin(GPIOD, 1 << (secuencia_simon[i] + 12), GPIO_PIN_SET);
             HAL_Delay(500);
-            HAL_GPIO_WritePin(GPIOD, 1 << (sequence[i] + 12), GPIO_PIN_RESET);
+            HAL_GPIO_WritePin(GPIOD, 1 << (secuencia_simon[i] + 12), GPIO_PIN_RESET);
             HAL_Delay(200);
         }
         flag=0;
