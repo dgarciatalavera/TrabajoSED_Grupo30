@@ -1,14 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<<<<<<< HEAD
 <GenRun Id="synth_1" LaunchPart="xc7a100tcsg324-1" LaunchTime="1765965600" LaunchIncrCheckpoint="$PSRCDIR/utils_1/imports/synth_1/top.dcp">
   <File Type="PA-TCL" Name="top.tcl"/>
   <File Type="RDS-PROPCONSTRS" Name="top_drc_synth.rpt"/>
+=======
+<GenRun Id="synth_1" LaunchPart="xc7a100tcsg324-1" LaunchTime="1765362362">
+  <File Type="PA-TCL" Name="top.tcl"/>
+>>>>>>> 3f290a07a868f5dd15f0455b8f3423edb498900e
   <File Type="REPORTS-TCL" Name="top_reports.tcl"/>
   <File Type="RDS-RDS" Name="top.vds"/>
   <File Type="RDS-UTIL" Name="top_utilization_synth.rpt"/>
   <File Type="RDS-UTIL-PB" Name="top_utilization_synth.pb"/>
   <File Type="RDS-DCP" Name="top.dcp"/>
+<<<<<<< HEAD
   <File Type="VDS-TIMINGSUMMARY" Name="top_timing_summary_synth.rpt"/>
   <File Type="VDS-TIMING-PB" Name="top_timing_summary_synth.pb"/>
+=======
+>>>>>>> 3f290a07a868f5dd15f0455b8f3423edb498900e
   <FileSet Name="sources" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1" RelGenDir="$PGENDIR/sources_1">
     <Filter Type="Srcs"/>
     <File Path="$PSRCDIR/sources_1/new/EDGEDTCTR.vhd">
@@ -23,18 +31,22 @@
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
+<<<<<<< HEAD
     <File Path="$PSRCDIR/sources_1/new/Gestor_Entradas.vhd">
       <FileInfo>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
+=======
+>>>>>>> 3f290a07a868f5dd15f0455b8f3423edb498900e
     <File Path="$PSRCDIR/sources_1/new/SYNCHRNZR.vhd">
       <FileInfo>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
+<<<<<<< HEAD
     <File Path="$PSRCDIR/sources_1/new/button_decoder.vhd">
       <FileInfo>
         <Attr Name="UsedIn" Val="synthesis"/>
@@ -77,6 +89,8 @@
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
+=======
+>>>>>>> 3f290a07a868f5dd15f0455b8f3423edb498900e
     <File Path="$PSRCDIR/sources_1/new/top.vhd">
       <FileInfo>
         <Attr Name="UsedIn" Val="synthesis"/>
@@ -105,6 +119,7 @@
   </FileSet>
   <FileSet Name="utils" Type="Utils" RelSrcDir="$PSRCDIR/utils_1" RelGenDir="$PGENDIR/utils_1">
     <Filter Type="Utils"/>
+<<<<<<< HEAD
     <File Path="$PSRCDIR/utils_1/imports/synth_1/top.dcp">
       <FileInfo>
         <Attr Name="UsedIn" Val="synthesis"/>
@@ -113,6 +128,8 @@
         <Attr Name="AutoDcp" Val="1"/>
       </FileInfo>
     </File>
+=======
+>>>>>>> 3f290a07a868f5dd15f0455b8f3423edb498900e
     <Config>
       <Option Name="TopAutoSet" Val="TRUE"/>
     </Config>
