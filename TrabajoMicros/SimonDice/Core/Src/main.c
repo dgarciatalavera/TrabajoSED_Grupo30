@@ -31,6 +31,7 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
+
 #define Long_sec 6
 /* USER CODE END PD */
 
@@ -57,7 +58,7 @@ uint16_t valor;
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
-static void MX_TIM1_Init(void);
+static void MX_TIM2_Init(void);
 static void MX_ADC1_Init(void);
 /* USER CODE BEGIN PFP */
 void Nivel_1(void);
@@ -69,7 +70,7 @@ int Comprobar_entrada_jugador(uint16_t time_limite,uint16_t Long_sec);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim1)
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 {
     if (htim2->Instance == TIM2)
     {
@@ -106,7 +107,7 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin){
 	num_botones++;
 }
 
-int Entrada_usuario_comprobacion(uint16_t time_limit,uint16_t sequence_length) {
+int Entrada_usuario_comprobacion(uint16_t time_limite,uint16_t Long_sec) {
 	time_transcurrido=0;
     timer_flag = 0;
     num_botones=0;
@@ -114,7 +115,7 @@ int Entrada_usuario_comprobacion(uint16_t time_limit,uint16_t sequence_length) {
     HAL_TIM_Base_Start_IT(&htim2);
 
     while (time_transcurrido < time_limite) {
-    	if (num_botones >= sequence_length) {
+    	if (num_botones >= Long_sec) {
     	                HAL_TIM_Base_Stop_IT(&htim2);
     	                return 0;
     	            }
@@ -131,12 +132,12 @@ int Entrada_usuario_comprobacion(uint16_t time_limit,uint16_t sequence_length) {
 uint16_t Leer_Valor_CAD(void)
 {
     HAL_ADC_Start(&hadc1);
-    if(HAL_ADC_PollForConversion(&hadc1, HAL_MAX_DELAY)==HAL_OK);
+    if(HAL_ADC_PollForConversion(&hadc1, HAL_MAX_DELAY)==HAL_OK)
     {
     valor = HAL_ADC_GetValue(&hadc1);
     }
     HAL_ADC_Stop(&hadc1);
-    return value;
+    return valor;
 }
 
 uint8_t Elegir_nivel(uint16_t Valor_cad)
@@ -159,9 +160,9 @@ void Generar_secuenciar_y_mostrar_nivel_1(void)
     }
     flag=1;
         for (int i = 0; i < 3; i++) {
-            HAL_GPIO_WritePin(GPIOD, 1 << (sequence[i] + 12), GPIO_PIN_SET);
+            HAL_GPIO_WritePin(GPIOD, 1 << (secuencia_simon[i] + 12), GPIO_PIN_SET);
             HAL_Delay(1000);
-            HAL_GPIO_WritePin(GPIOD, 1 << (sequence[i] + 12), GPIO_PIN_RESET);
+            HAL_GPIO_WritePin(GPIOD, 1 << (secuencia_simon[i] + 12), GPIO_PIN_RESET);
             HAL_Delay(500);
         }
         flag=0;
@@ -175,9 +176,9 @@ void Generar_secuenciar_y_mostrar_nivel_2(void)
     }
     flag=1;
         for (int i = 0; i < 5; i++) {
-            HAL_GPIO_WritePin(GPIOD, 1 << (sequence[i] + 12), GPIO_PIN_SET);
+            HAL_GPIO_WritePin(GPIOD, 1 << (secuencia_simon[i] + 12), GPIO_PIN_SET);
             HAL_Delay(700);
-            HAL_GPIO_WritePin(GPIOD, 1 << (sequence[i] + 12), GPIO_PIN_RESET);
+            HAL_GPIO_WritePin(GPIOD, 1 << (secuencia_simon[i] + 12), GPIO_PIN_RESET);
             HAL_Delay(400);
         }
         flag=0;
@@ -200,7 +201,7 @@ void Generar_secuenciar_y_mostrar_nivel_3(void)
 }
 
 
-int Secuencia_comprobar(void)
+int Secuencia_Comprobar(void)
 {
     for (int i = 0; i < Long_sec; i++) {
         if (secuencia_jugador[i] != secuencia_simon[i]) {
