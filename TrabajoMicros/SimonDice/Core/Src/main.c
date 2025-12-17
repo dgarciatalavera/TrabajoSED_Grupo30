@@ -396,31 +396,19 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-	  if (HAL_GPIO_ReadPin(GPIOB,GPIO_PIN_15)){
-	  	  HAL_GPIO_WritePin(GPIOD,GPIO_PIN_15,1);
-	  	  }
-	  else {
-	  		  HAL_GPIO_WritePin(GPIOD,GPIO_PIN_15,0);
-	  	  }
+	  uint16_t valor_cad= Leer_Valor_CAD();
+	  Nivel_predeterminado = Elegir_nivel(valor_cad);
 
-	  	  if (HAL_GPIO_ReadPin(GPIOB,GPIO_PIN_14)){
-	  		  HAL_GPIO_WritePin(GPIOD,GPIO_PIN_14,1);
-	  		  }
-	  	  else {
-	  			  HAL_GPIO_WritePin(GPIOD,GPIO_PIN_14,0);
-	  		  }
-	  	  if (HAL_GPIO_ReadPin(GPIOB,GPIO_PIN_13)){
-	  		  HAL_GPIO_WritePin(GPIOD,GPIO_PIN_13,1);
-	  		  }
-	  	  else {
-	  			  HAL_GPIO_WritePin(GPIOD,GPIO_PIN_13,0);
-	  		  }
-	  	  if (HAL_GPIO_ReadPin(GPIOB,GPIO_PIN_12)){
-	  		  HAL_GPIO_WritePin(GPIOD,GPIO_PIN_12,1);
-	  		  }
-	  	  else {
-	  			  HAL_GPIO_WritePin(GPIOD,GPIO_PIN_12,0);
-	  		  }
+	  if (difficulty_level == 1) {
+	  	                  Play_Level_1();
+	  	              }
+	  	  						 else if (difficulty_level == 2) {
+	  	  								Play_Level_2();
+	  	  						}
+	  	  						 else if (difficulty_level == 3) {
+	  	  								Play_Level_3();
+	  	  						}
+
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
