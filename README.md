@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 Trabajo SED
 =======
 # Trabajo SED
