@@ -78,7 +78,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
         time_transcurrido++;
     }
 }
-
+/*prueba*/
 void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin){
 	uint32_t tiempo = HAL_GetTick();
 	static uint32_t tiempo_ultima_int = 0;
