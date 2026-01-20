@@ -61,9 +61,9 @@ static void MX_GPIO_Init(void);
 static void MX_TIM2_Init(void);
 static void MX_ADC1_Init(void);
 /* USER CODE BEGIN PFP */
-void Nivel_1(void);
-void Nivel_2(void);
-void Nivel_3(void);
+void Nivel_1_jugar(void);
+void Nivel_2_jugar(void);
+void Nivel_3_jugar(void);
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim);
 int Comprobar_entrada_jugador(uint16_t time_limite,uint16_t Long_sec);
 /* USER CODE END PFP */
@@ -107,7 +107,7 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin){
 	num_botones++;
 }
 
-int Entrada_usuario_comprobacion(uint16_t time_limite,uint16_t Long_sec) {
+int Entrada_usuario_comprobar(uint16_t time_limite,uint16_t Long_sec) {
 	time_transcurrido=0;
     timer_flag = 0;
     num_botones=0;
@@ -401,15 +401,15 @@ int main(void)
 	  Nivel_predeterminado = Elegir_nivel(valor_cad);
 
 	  if (difficulty_level == 1) {
-	  	                  Play_Level_1();
+	  	                  Nivel_1_jugar();
 	  	              }
 	  	  						 else if (difficulty_level == 2) {
-	  	  								Play_Level_2();
+	  	  							Nivel_2_jugar();
 	  	  						}
 	  	  						 else if (difficulty_level == 3) {
-	  	  								Play_Level_3();
+	  	  							Nivel_3_jugar();
 	  	  						}
-
+	  HAL_Delay(700);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
