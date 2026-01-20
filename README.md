@@ -15,8 +15,8 @@ Trabajo SED
 ### 💡 **LEDs estado:**
 | LED  | Pin  | Estado             |
 |------|------|--------------------|
-| LED12| V15  | **Puerta ABIERTA** |
-| LED13| V14  | **Puerta CERRADA**|
+| LED12| V15  | **Puerta CERRADA** |
+| LED13| V14  | **Puerta ABIERTA**|
 
 ### 📺 **Display 7 segmentos:**
 

@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2023.1 (win64) Build 3865809 Sun May  7 15:05:29 MDT 2023
-| Date         : Tue Jan 20 12:16:40 2026
+| Date         : Tue Jan 20 13:15:35 2026
 | Host         : LAPTOP-2VIA804S running 64-bit major release  (build 9200)
 | Command      : report_control_sets -verbose -file top_control_sets_placed.rpt
 | Design       : top
@@ -23,11 +23,11 @@ Table of Contents
 +----------------------------------------------------------+-------+
 |                          Status                          | Count |
 +----------------------------------------------------------+-------+
-| Total control sets                                       |    12 |
-|    Minimum number of control sets                        |    12 |
+| Total control sets                                       |    10 |
+|    Minimum number of control sets                        |    10 |
 |    Addition due to synthesis replication                 |     0 |
 |    Addition due to physical synthesis replication        |     0 |
-| Unused register locations in slices containing registers |    40 |
+| Unused register locations in slices containing registers |    38 |
 +----------------------------------------------------------+-------+
 * Control sets can be merged at opt_design using control_set_merge or merge_equivalent_drivers
 ** Run report_qor_suggestions for automated merging and remapping suggestions
@@ -39,9 +39,9 @@ Table of Contents
 +--------------------+-------+
 |       Fanout       | Count |
 +--------------------+-------+
-| Total control sets |    12 |
-| >= 0 to < 4        |     2 |
-| >= 4 to < 6        |     3 |
+| Total control sets |    10 |
+| >= 0 to < 4        |     1 |
+| >= 4 to < 6        |     2 |
 | >= 6 to < 8        |     2 |
 | >= 8 to < 10       |     0 |
 | >= 10 to < 12      |     0 |
@@ -58,11 +58,11 @@ Table of Contents
 +--------------+-----------------------+------------------------+-----------------+--------------+
 | Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
 +--------------+-----------------------+------------------------+-----------------+--------------+
-| No           | No                    | No                     |              23 |           10 |
-| No           | No                    | Yes                    |              23 |            9 |
+| No           | No                    | No                     |              18 |            5 |
+| No           | No                    | Yes                    |              21 |            7 |
 | No           | Yes                   | No                     |              46 |           12 |
 | Yes          | No                    | No                     |               0 |            0 |
-| Yes          | No                    | Yes                    |              52 |           16 |
+| Yes          | No                    | Yes                    |              53 |           18 |
 | Yes          | Yes                   | No                     |               0 |            0 |
 +--------------+-----------------------+------------------------+-----------------+--------------+
 
@@ -70,21 +70,19 @@ Table of Contents
 4. Detailed Control Set Information
 -----------------------------------
 
-+--------------------------+---------------------------------------------------------------------+--------------------------------+------------------+----------------+--------------+
-|       Clock Signal       |                            Enable Signal                            |        Set/Reset Signal        | Slice Load Count | Bel Load Count | Bels / Slice |
-+--------------------------+---------------------------------------------------------------------+--------------------------------+------------------+----------------+--------------+
-|  Inst_fsm/chip_enable__0 |                                                                     |                                |                1 |              1 |         1.00 |
-|  CLK_IBUF_BUFG           |                                                                     |                                |                2 |              2 |         1.00 |
-|  CLK_IBUF_BUFG           | Inst_visualizador/Inst_display/bcd                                  | Inst_fsm/Inst_timer/RESET      |                2 |              4 |         2.00 |
-|  prescaler2/clk          | Inst_fsm/E[0]                                                       | Inst_fsm/Inst_timer/RESET      |                1 |              4 |         4.00 |
-|  Inst_fsm/wait_value__0  |                                                                     |                                |                2 |              4 |         2.00 |
-|  CLK_IBUF_BUFG           | Inst_gestor_entradas/sincronizacion[1].Inst_EDGEDTCTR/q_i_reg[1][0] | Inst_fsm/Inst_timer/RESET      |                2 |              6 |         3.00 |
-|  CLK_IBUF_BUFG           | Inst_visualizador/Inst_display/anodo_count                          | Inst_fsm/Inst_timer/RESET      |                3 |              6 |         2.00 |
-|  CLK_IBUF_BUFG           |                                                                     | prescaler1/clear               |                5 |             19 |         3.80 |
-|  prescaler1/clk_sig      |                                                                     |                                |                5 |             20 |         4.00 |
-|  CLK_IBUF_BUFG           |                                                                     | Inst_fsm/Inst_timer/RESET      |                9 |             23 |         2.56 |
-|  CLK_IBUF_BUFG           |                                                                     | prescaler2/count[0]_i_1__0_n_0 |                7 |             27 |         3.86 |
-|  CLK_IBUF_BUFG           | Inst_fsm/chip_enable                                                | Inst_fsm/Inst_timer/RESET      |                8 |             32 |         4.00 |
-+--------------------------+---------------------------------------------------------------------+--------------------------------+------------------+----------------+--------------+
++---------------------+--------------------------------------------+--------------------------------+------------------+----------------+--------------+
+|     Clock Signal    |                Enable Signal               |        Set/Reset Signal        | Slice Load Count | Bel Load Count | Bels / Slice |
++---------------------+--------------------------------------------+--------------------------------+------------------+----------------+--------------+
+|  CLK_IBUF_BUFG      |                                            |                                |                2 |              2 |         1.00 |
+|  CLK_IBUF_BUFG      | Inst_visualizador/Inst_display/bcd         | Inst_fsm/Inst_timer/RESET      |                2 |              4 |         2.00 |
+|  prescaler2/clk     | Inst_fsm/E[0]                              | Inst_fsm/Inst_timer/RESET      |                1 |              4 |         4.00 |
+|  CLK_IBUF_BUFG      | Inst_visualizador/Inst_display/anodo_count | Inst_fsm/Inst_timer/RESET      |                3 |              6 |         2.00 |
+|  CLK_IBUF_BUFG      | Inst_fsm/Inst_timer/E[0]                   | Inst_fsm/Inst_timer/RESET      |                3 |              6 |         2.00 |
+|  CLK_IBUF_BUFG      |                                            | prescaler1/clear               |                5 |             19 |         3.80 |
+|  prescaler1/clk_sig |                                            |                                |                3 |             20 |         6.67 |
+|  CLK_IBUF_BUFG      |                                            | Inst_fsm/Inst_timer/RESET      |                7 |             21 |         3.00 |
+|  CLK_IBUF_BUFG      |                                            | prescaler2/count[0]_i_1__0_n_0 |                7 |             27 |         3.86 |
+|  CLK_IBUF_BUFG      | Inst_fsm/Inst_timer/chip_enable            | Inst_fsm/Inst_timer/RESET      |                9 |             33 |         3.67 |
++---------------------+--------------------------------------------+--------------------------------+------------------+----------------+--------------+
 
 
