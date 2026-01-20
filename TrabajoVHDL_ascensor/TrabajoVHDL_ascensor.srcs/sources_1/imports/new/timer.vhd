@@ -24,10 +24,12 @@ begin
             signal_out <= '0';
         elsif rising_edge(CLK) then 
             if (CE = '1') then
-                count <= count + 1;
                 if (count = timer_value) then
                     signal_out <= '1';
                     count <= 0;
+                else
+                    signal_out <= '0';
+                    count <= count + 1;
                 end if;
             end if;
         end if;

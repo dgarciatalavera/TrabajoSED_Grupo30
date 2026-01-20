@@ -65,15 +65,21 @@ begin
     begin
         nxt_state <= curr_state;
         nxt_btn_memo <= btn_memo;
+        chip_enable <= '0';
+        wait_value <= 250000000;  -- Default
+        
+        
         case curr_state is
             when IDLE => 
                 nxt_state <= STANDBY;
+                
             when STANDBY => 
-               chip_enable <= '0';
-                if (piso_deseado /= "1111" and piso_deseado /= piso_actual) then
+               nxt_btn_memo <= "0000";
+                if (piso_deseado /= "1111" and piso_deseado /= piso_actual and btn_memo = "0000") then
                     nxt_state <= CLOSING;
                     nxt_btn_memo <= piso_deseado;
                 end if;
+                
             when CLOSING =>
               chip_enable <= '1';
               wait_value <= 250000000;
@@ -84,17 +90,20 @@ begin
                     nxt_state <= DOWN;
                 end if;
               end if;
+              
             when UP | DOWN => 
-                chip_enable <= '0';
                 if(btn_memo = piso_actual) then
                     nxt_state <= OPENING;
                 end if;
+                
            when OPENING =>
                chip_enable <= '1';
                wait_value <= 500000000;
                if(signal_out = '1') then
                     nxt_state <= STANDBY;
+                    nxt_btn_memo <= "0000";
                end if;
+               
            when others => 
                 nxt_state <= IDLE;
         end case;

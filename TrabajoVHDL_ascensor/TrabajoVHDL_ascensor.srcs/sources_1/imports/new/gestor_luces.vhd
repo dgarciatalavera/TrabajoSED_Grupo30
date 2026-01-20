@@ -47,19 +47,19 @@ begin
 		    -- Puertas abiertas
 			when "00" => 
 			     code(23 downto 16) <= (others => '1');
-			     LED <= "11";
+			     LED <= "10";
 			-- Puertas cerrándose
 			when "01" => 
 			     code(23 downto 16) <= "01001000";
-			     LED <= "00";
+			     LED <= "01";
 			-- Puertas abriéndose
 			when "10" => 
 			     code(23 downto 16) <= "10000100";
-			     LED <= "00";
+			     LED <= "10";
 			-- Puertas cerradas
 			when "11" => 
 			     code(23 downto 16) <= (others => '1');
-			     LED <= "00";
+			     LED <= "01";
 			-- Error
 			when others => 
 			     code(23 downto 16) <= (others => '1');
