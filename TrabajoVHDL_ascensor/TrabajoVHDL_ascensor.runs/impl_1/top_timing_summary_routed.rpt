@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2023.1 (win64) Build 3865809 Sun May  7 15:05:29 MDT 2023
-| Date         : Wed Dec 17 11:38:02 2025
+| Date         : Tue Jan 20 12:17:51 2026
 | Host         : LAPTOP-2VIA804S running 64-bit major release  (build 9200)
 | Command      : report_timing_summary -max_paths 10 -report_unconstrained -file top_timing_summary_routed.rpt -pb top_timing_summary_routed.pb -rpx top_timing_summary_routed.rpx -warn_on_violation
 | Design       : top
@@ -234,47 +234,69 @@ Min Delay           334 Endpoints
 Max Delay Paths
 --------------------------------------------------------------------------------------
 Slack:                    inf
-  Source:                 Inst_visualizador/Inst_display/bcd_reg[0]/C
+  Source:                 Inst_visualizador/Inst_display/bcd_reg[1]/C
                             (rising edge-triggered cell FDCE)
   Destination:            seven_seg[5]
                             (output port)
   Path Group:             (none)
   Path Type:              Max at Slow Process Corner
-  Data Path Delay:        8.440ns  (logic 4.387ns (51.983%)  route 4.053ns (48.017%))
+  Data Path Delay:        8.422ns  (logic 4.368ns (51.869%)  route 4.054ns (48.131%))
   Logic Levels:           3  (FDCE=1 LUT4=1 OBUF=1)
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
-    SLICE_X3Y80          FDCE                         0.000     0.000 r  Inst_visualizador/Inst_display/bcd_reg[0]/C
-    SLICE_X3Y80          FDCE (Prop_fdce_C_Q)         0.456     0.456 r  Inst_visualizador/Inst_display/bcd_reg[0]/Q
-                         net (fo=6, routed)           1.147     1.603    Inst_visualizador/Inst_display/bcd_reg_n_0_[0]
-    SLICE_X2Y81          LUT4 (Prop_lut4_I2_O)        0.152     1.755 r  Inst_visualizador/Inst_display/seven_seg_OBUF[5]_inst_i_1/O
-                         net (fo=1, routed)           2.906     4.661    seven_seg_OBUF[5]
-    R10                  OBUF (Prop_obuf_I_O)         3.779     8.440 r  seven_seg_OBUF[5]_inst/O
-                         net (fo=0)                   0.000     8.440    seven_seg[5]
+    SLICE_X1Y81          FDCE                         0.000     0.000 r  Inst_visualizador/Inst_display/bcd_reg[1]/C
+    SLICE_X1Y81          FDCE (Prop_fdce_C_Q)         0.456     0.456 r  Inst_visualizador/Inst_display/bcd_reg[1]/Q
+                         net (fo=6, routed)           1.164     1.620    Inst_visualizador/Inst_display/bcd_reg_n_0_[1]
+    SLICE_X0Y81          LUT4 (Prop_lut4_I3_O)        0.154     1.774 r  Inst_visualizador/Inst_display/seven_seg_OBUF[5]_inst_i_1/O
+                         net (fo=1, routed)           2.890     4.664    seven_seg_OBUF[5]
+    R10                  OBUF (Prop_obuf_I_O)         3.758     8.422 r  seven_seg_OBUF[5]_inst/O
+                         net (fo=0)                   0.000     8.422    seven_seg[5]
     R10                                                               r  seven_seg[5] (OUT)
   -------------------------------------------------------------------    -------------------
 
 Slack:                    inf
-  Source:                 Inst_fsm/FSM_onehot_curr_state_reg[3]/C
+  Source:                 Inst_fsm/FSM_onehot_curr_state_reg[5]/C
                             (rising edge-triggered cell FDCE)
   Destination:            LED[1]
                             (output port)
   Path Group:             (none)
   Path Type:              Max at Slow Process Corner
-  Data Path Delay:        8.386ns  (logic 4.367ns (52.075%)  route 4.019ns (47.925%))
+  Data Path Delay:        8.373ns  (logic 4.505ns (53.808%)  route 3.867ns (46.192%))
   Logic Levels:           3  (FDCE=1 LUT4=1 OBUF=1)
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
-    SLICE_X5Y82          FDCE                         0.000     0.000 r  Inst_fsm/FSM_onehot_curr_state_reg[3]/C
-    SLICE_X5Y82          FDCE (Prop_fdce_C_Q)         0.456     0.456 f  Inst_fsm/FSM_onehot_curr_state_reg[3]/Q
-                         net (fo=9, routed)           1.322     1.778    Inst_fsm/Q[2]
-    SLICE_X5Y82          LUT4 (Prop_lut4_I1_O)        0.154     1.932 r  Inst_fsm/LED_OBUF[1]_inst_i_1/O
-                         net (fo=2, routed)           2.697     4.629    LED_OBUF[0]
-    V14                  OBUF (Prop_obuf_I_O)         3.757     8.386 r  LED_OBUF[1]_inst/O
-                         net (fo=0)                   0.000     8.386    LED[1]
+    SLICE_X1Y82          FDCE                         0.000     0.000 r  Inst_fsm/FSM_onehot_curr_state_reg[5]/C
+    SLICE_X1Y82          FDCE (Prop_fdce_C_Q)         0.419     0.419 f  Inst_fsm/FSM_onehot_curr_state_reg[5]/Q
+                         net (fo=10, routed)          1.143     1.562    Inst_fsm/FSM_onehot_curr_state_reg_n_0_[5]
+    SLICE_X4Y81          LUT4 (Prop_lut4_I3_O)        0.329     1.891 r  Inst_fsm/LED_OBUF[1]_inst_i_1/O
+                         net (fo=2, routed)           2.724     4.615    LED_OBUF[0]
+    V14                  OBUF (Prop_obuf_I_O)         3.757     8.373 r  LED_OBUF[1]_inst/O
+                         net (fo=0)                   0.000     8.373    LED[1]
     V14                                                               r  LED[1] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 Inst_visualizador/Inst_display/bcd_reg[1]/C
+                            (rising edge-triggered cell FDCE)
+  Destination:            seven_seg[3]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        8.170ns  (logic 4.130ns (50.555%)  route 4.040ns (49.445%))
+  Logic Levels:           3  (FDCE=1 LUT4=1 OBUF=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X1Y81          FDCE                         0.000     0.000 r  Inst_visualizador/Inst_display/bcd_reg[1]/C
+    SLICE_X1Y81          FDCE (Prop_fdce_C_Q)         0.456     0.456 f  Inst_visualizador/Inst_display/bcd_reg[1]/Q
+                         net (fo=6, routed)           1.165     1.621    Inst_visualizador/Inst_display/bcd_reg_n_0_[1]
+    SLICE_X0Y81          LUT4 (Prop_lut4_I2_O)        0.124     1.745 r  Inst_visualizador/Inst_display/seven_seg_OBUF[6]_inst_i_1/O
+                         net (fo=2, routed)           2.874     4.620    seven_seg_OBUF[3]
+    K13                  OBUF (Prop_obuf_I_O)         3.550     8.170 r  seven_seg_OBUF[3]_inst/O
+                         net (fo=0)                   0.000     8.170    seven_seg[3]
+    K13                                                               r  seven_seg[3] (OUT)
   -------------------------------------------------------------------    -------------------
 
 Slack:                    inf
@@ -284,171 +306,147 @@ Slack:                    inf
                             (output port)
   Path Group:             (none)
   Path Type:              Max at Slow Process Corner
-  Data Path Delay:        8.128ns  (logic 3.974ns (48.886%)  route 4.155ns (51.114%))
+  Data Path Delay:        8.125ns  (logic 3.974ns (48.905%)  route 4.151ns (51.095%))
   Logic Levels:           2  (FDPE=1 OBUF=1)
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
-    SLICE_X3Y102         FDPE                         0.000     0.000 r  Inst_visualizador/Inst_display/AN_reg[6]/C
-    SLICE_X3Y102         FDPE (Prop_fdpe_C_Q)         0.456     0.456 r  Inst_visualizador/Inst_display/AN_reg[6]/Q
-                         net (fo=1, routed)           4.155     4.611    AN_OBUF[6]
-    K2                   OBUF (Prop_obuf_I_O)         3.518     8.128 r  AN_OBUF[6]_inst/O
-                         net (fo=0)                   0.000     8.128    AN[6]
+    SLICE_X3Y103         FDPE                         0.000     0.000 r  Inst_visualizador/Inst_display/AN_reg[6]/C
+    SLICE_X3Y103         FDPE (Prop_fdpe_C_Q)         0.456     0.456 r  Inst_visualizador/Inst_display/AN_reg[6]/Q
+                         net (fo=1, routed)           4.151     4.607    AN_OBUF[6]
+    K2                   OBUF (Prop_obuf_I_O)         3.518     8.125 r  AN_OBUF[6]_inst/O
+                         net (fo=0)                   0.000     8.125    AN[6]
     K2                                                                r  AN[6] (OUT)
   -------------------------------------------------------------------    -------------------
 
 Slack:                    inf
-  Source:                 Inst_fsm/FSM_onehot_curr_state_reg[3]/C
-                            (rising edge-triggered cell FDCE)
-  Destination:            LED[0]
-                            (output port)
-  Path Group:             (none)
-  Path Type:              Max at Slow Process Corner
-  Data Path Delay:        7.976ns  (logic 4.365ns (54.723%)  route 3.611ns (45.277%))
-  Logic Levels:           3  (FDCE=1 LUT4=1 OBUF=1)
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-    SLICE_X5Y82          FDCE                         0.000     0.000 r  Inst_fsm/FSM_onehot_curr_state_reg[3]/C
-    SLICE_X5Y82          FDCE (Prop_fdce_C_Q)         0.456     0.456 f  Inst_fsm/FSM_onehot_curr_state_reg[3]/Q
-                         net (fo=9, routed)           1.322     1.778    Inst_fsm/Q[2]
-    SLICE_X5Y82          LUT4 (Prop_lut4_I1_O)        0.154     1.932 r  Inst_fsm/LED_OBUF[1]_inst_i_1/O
-                         net (fo=2, routed)           2.289     4.221    LED_OBUF[0]
-    V15                  OBUF (Prop_obuf_I_O)         3.755     7.976 r  LED_OBUF[0]_inst/O
-                         net (fo=0)                   0.000     7.976    LED[0]
-    V15                                                               r  LED[0] (OUT)
-  -------------------------------------------------------------------    -------------------
-
-Slack:                    inf
-  Source:                 Inst_visualizador/Inst_display/bcd_reg[0]/C
-                            (rising edge-triggered cell FDCE)
-  Destination:            seven_seg[3]
-                            (output port)
-  Path Group:             (none)
-  Path Type:              Max at Slow Process Corner
-  Data Path Delay:        7.968ns  (logic 4.130ns (51.835%)  route 3.838ns (48.165%))
-  Logic Levels:           3  (FDCE=1 LUT4=1 OBUF=1)
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-    SLICE_X3Y80          FDCE                         0.000     0.000 r  Inst_visualizador/Inst_display/bcd_reg[0]/C
-    SLICE_X3Y80          FDCE (Prop_fdce_C_Q)         0.456     0.456 r  Inst_visualizador/Inst_display/bcd_reg[0]/Q
-                         net (fo=6, routed)           0.943     1.399    Inst_visualizador/Inst_display/bcd_reg_n_0_[0]
-    SLICE_X2Y81          LUT4 (Prop_lut4_I1_O)        0.124     1.523 r  Inst_visualizador/Inst_display/seven_seg_OBUF[6]_inst_i_1/O
-                         net (fo=2, routed)           2.895     4.418    seven_seg_OBUF[3]
-    K13                  OBUF (Prop_obuf_I_O)         3.550     7.968 r  seven_seg_OBUF[3]_inst/O
-                         net (fo=0)                   0.000     7.968    seven_seg[3]
-    K13                                                               r  seven_seg[3] (OUT)
-  -------------------------------------------------------------------    -------------------
-
-Slack:                    inf
-  Source:                 Inst_visualizador/Inst_display/bcd_reg[0]/C
+  Source:                 Inst_visualizador/Inst_display/bcd_reg[1]/C
                             (rising edge-triggered cell FDCE)
   Destination:            seven_seg[6]
                             (output port)
   Path Group:             (none)
   Path Type:              Max at Slow Process Corner
-  Data Path Delay:        7.829ns  (logic 4.157ns (53.101%)  route 3.671ns (46.899%))
+  Data Path Delay:        8.060ns  (logic 4.157ns (51.575%)  route 3.903ns (48.425%))
   Logic Levels:           3  (FDCE=1 LUT4=1 OBUF=1)
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
-    SLICE_X3Y80          FDCE                         0.000     0.000 r  Inst_visualizador/Inst_display/bcd_reg[0]/C
-    SLICE_X3Y80          FDCE (Prop_fdce_C_Q)         0.456     0.456 r  Inst_visualizador/Inst_display/bcd_reg[0]/Q
-                         net (fo=6, routed)           0.943     1.399    Inst_visualizador/Inst_display/bcd_reg_n_0_[0]
-    SLICE_X2Y81          LUT4 (Prop_lut4_I1_O)        0.124     1.523 r  Inst_visualizador/Inst_display/seven_seg_OBUF[6]_inst_i_1/O
-                         net (fo=2, routed)           2.729     4.251    seven_seg_OBUF[3]
-    T10                  OBUF (Prop_obuf_I_O)         3.577     7.829 r  seven_seg_OBUF[6]_inst/O
-                         net (fo=0)                   0.000     7.829    seven_seg[6]
+    SLICE_X1Y81          FDCE                         0.000     0.000 r  Inst_visualizador/Inst_display/bcd_reg[1]/C
+    SLICE_X1Y81          FDCE (Prop_fdce_C_Q)         0.456     0.456 f  Inst_visualizador/Inst_display/bcd_reg[1]/Q
+                         net (fo=6, routed)           1.165     1.621    Inst_visualizador/Inst_display/bcd_reg_n_0_[1]
+    SLICE_X0Y81          LUT4 (Prop_lut4_I2_O)        0.124     1.745 r  Inst_visualizador/Inst_display/seven_seg_OBUF[6]_inst_i_1/O
+                         net (fo=2, routed)           2.738     4.483    seven_seg_OBUF[3]
+    T10                  OBUF (Prop_obuf_I_O)         3.577     8.060 r  seven_seg_OBUF[6]_inst/O
+                         net (fo=0)                   0.000     8.060    seven_seg[6]
     T10                                                               r  seven_seg[6] (OUT)
   -------------------------------------------------------------------    -------------------
 
 Slack:                    inf
-  Source:                 Inst_visualizador/Inst_display/bcd_reg[0]/C
+  Source:                 Inst_visualizador/Inst_display/bcd_reg[1]/C
                             (rising edge-triggered cell FDCE)
   Destination:            seven_seg[1]
                             (output port)
   Path Group:             (none)
   Path Type:              Max at Slow Process Corner
-  Data Path Delay:        7.643ns  (logic 4.377ns (57.261%)  route 3.267ns (42.739%))
+  Data Path Delay:        7.877ns  (logic 4.374ns (55.524%)  route 3.503ns (44.476%))
   Logic Levels:           3  (FDCE=1 LUT3=1 OBUF=1)
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
-    SLICE_X3Y80          FDCE                         0.000     0.000 r  Inst_visualizador/Inst_display/bcd_reg[0]/C
-    SLICE_X3Y80          FDCE (Prop_fdce_C_Q)         0.456     0.456 r  Inst_visualizador/Inst_display/bcd_reg[0]/Q
-                         net (fo=6, routed)           0.943     1.399    Inst_visualizador/Inst_display/bcd_reg_n_0_[0]
-    SLICE_X2Y81          LUT3 (Prop_lut3_I1_O)        0.153     1.552 r  Inst_visualizador/Inst_display/seven_seg_OBUF[1]_inst_i_1/O
-                         net (fo=1, routed)           2.324     3.876    seven_seg_OBUF[1]
-    T11                  OBUF (Prop_obuf_I_O)         3.768     7.643 r  seven_seg_OBUF[1]_inst/O
-                         net (fo=0)                   0.000     7.643    seven_seg[1]
+    SLICE_X1Y81          FDCE                         0.000     0.000 r  Inst_visualizador/Inst_display/bcd_reg[1]/C
+    SLICE_X1Y81          FDCE (Prop_fdce_C_Q)         0.456     0.456 r  Inst_visualizador/Inst_display/bcd_reg[1]/Q
+                         net (fo=6, routed)           1.165     1.621    Inst_visualizador/Inst_display/bcd_reg_n_0_[1]
+    SLICE_X0Y81          LUT3 (Prop_lut3_I0_O)        0.149     1.770 r  Inst_visualizador/Inst_display/seven_seg_OBUF[1]_inst_i_1/O
+                         net (fo=1, routed)           2.338     4.108    seven_seg_OBUF[1]
+    T11                  OBUF (Prop_obuf_I_O)         3.769     7.877 r  seven_seg_OBUF[1]_inst/O
+                         net (fo=0)                   0.000     7.877    seven_seg[1]
     T11                                                               r  seven_seg[1] (OUT)
   -------------------------------------------------------------------    -------------------
 
 Slack:                    inf
-  Source:                 Inst_visualizador/Inst_display/bcd_reg[0]/C
+  Source:                 Inst_fsm/FSM_onehot_curr_state_reg[5]/C
                             (rising edge-triggered cell FDCE)
-  Destination:            seven_seg[0]
+  Destination:            LED[0]
                             (output port)
   Path Group:             (none)
   Path Type:              Max at Slow Process Corner
-  Data Path Delay:        7.562ns  (logic 4.343ns (57.434%)  route 3.219ns (42.566%))
+  Data Path Delay:        7.823ns  (logic 4.503ns (57.559%)  route 3.320ns (42.441%))
   Logic Levels:           3  (FDCE=1 LUT4=1 OBUF=1)
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
-    SLICE_X3Y80          FDCE                         0.000     0.000 r  Inst_visualizador/Inst_display/bcd_reg[0]/C
-    SLICE_X3Y80          FDCE (Prop_fdce_C_Q)         0.456     0.456 r  Inst_visualizador/Inst_display/bcd_reg[0]/Q
-                         net (fo=6, routed)           1.155     1.611    Inst_visualizador/Inst_display/bcd_reg_n_0_[0]
-    SLICE_X2Y81          LUT4 (Prop_lut4_I0_O)        0.146     1.757 r  Inst_visualizador/Inst_display/seven_seg_OBUF[0]_inst_i_1/O
-                         net (fo=1, routed)           2.064     3.821    seven_seg_OBUF[0]
-    L18                  OBUF (Prop_obuf_I_O)         3.741     7.562 r  seven_seg_OBUF[0]_inst/O
-                         net (fo=0)                   0.000     7.562    seven_seg[0]
-    L18                                                               r  seven_seg[0] (OUT)
+    SLICE_X1Y82          FDCE                         0.000     0.000 r  Inst_fsm/FSM_onehot_curr_state_reg[5]/C
+    SLICE_X1Y82          FDCE (Prop_fdce_C_Q)         0.419     0.419 f  Inst_fsm/FSM_onehot_curr_state_reg[5]/Q
+                         net (fo=10, routed)          1.143     1.562    Inst_fsm/FSM_onehot_curr_state_reg_n_0_[5]
+    SLICE_X4Y81          LUT4 (Prop_lut4_I3_O)        0.329     1.891 r  Inst_fsm/LED_OBUF[1]_inst_i_1/O
+                         net (fo=2, routed)           2.177     4.068    LED_OBUF[0]
+    V15                  OBUF (Prop_obuf_I_O)         3.755     7.823 r  LED_OBUF[0]_inst/O
+                         net (fo=0)                   0.000     7.823    LED[0]
+    V15                                                               r  LED[0] (OUT)
   -------------------------------------------------------------------    -------------------
 
 Slack:                    inf
-  Source:                 Inst_visualizador/Inst_display/bcd_reg[0]/C
+  Source:                 Inst_visualizador/Inst_display/bcd_reg[1]/C
                             (rising edge-triggered cell FDCE)
   Destination:            seven_seg[4]
                             (output port)
   Path Group:             (none)
   Path Type:              Max at Slow Process Corner
-  Data Path Delay:        7.485ns  (logic 4.073ns (54.414%)  route 3.412ns (45.586%))
+  Data Path Delay:        7.538ns  (logic 4.073ns (54.036%)  route 3.465ns (45.964%))
   Logic Levels:           3  (FDCE=1 LUT4=1 OBUF=1)
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
-    SLICE_X3Y80          FDCE                         0.000     0.000 r  Inst_visualizador/Inst_display/bcd_reg[0]/C
-    SLICE_X3Y80          FDCE (Prop_fdce_C_Q)         0.456     0.456 r  Inst_visualizador/Inst_display/bcd_reg[0]/Q
-                         net (fo=6, routed)           1.147     1.603    Inst_visualizador/Inst_display/bcd_reg_n_0_[0]
-    SLICE_X2Y81          LUT4 (Prop_lut4_I2_O)        0.124     1.727 r  Inst_visualizador/Inst_display/seven_seg_OBUF[4]_inst_i_1/O
-                         net (fo=1, routed)           2.266     3.992    seven_seg_OBUF[4]
-    K16                  OBUF (Prop_obuf_I_O)         3.493     7.485 r  seven_seg_OBUF[4]_inst/O
-                         net (fo=0)                   0.000     7.485    seven_seg[4]
+    SLICE_X1Y81          FDCE                         0.000     0.000 r  Inst_visualizador/Inst_display/bcd_reg[1]/C
+    SLICE_X1Y81          FDCE (Prop_fdce_C_Q)         0.456     0.456 r  Inst_visualizador/Inst_display/bcd_reg[1]/Q
+                         net (fo=6, routed)           1.164     1.620    Inst_visualizador/Inst_display/bcd_reg_n_0_[1]
+    SLICE_X0Y81          LUT4 (Prop_lut4_I1_O)        0.124     1.744 r  Inst_visualizador/Inst_display/seven_seg_OBUF[4]_inst_i_1/O
+                         net (fo=1, routed)           2.301     4.045    seven_seg_OBUF[4]
+    K16                  OBUF (Prop_obuf_I_O)         3.493     7.538 r  seven_seg_OBUF[4]_inst/O
+                         net (fo=0)                   0.000     7.538    seven_seg[4]
     K16                                                               r  seven_seg[4] (OUT)
   -------------------------------------------------------------------    -------------------
 
 Slack:                    inf
-  Source:                 Inst_visualizador/Inst_display/bcd_reg[0]/C
+  Source:                 Inst_visualizador/Inst_display/bcd_reg[1]/C
                             (rising edge-triggered cell FDCE)
-  Destination:            seven_seg[2]
+  Destination:            seven_seg[0]
                             (output port)
   Path Group:             (none)
   Path Type:              Max at Slow Process Corner
-  Data Path Delay:        7.334ns  (logic 4.114ns (56.090%)  route 3.220ns (43.910%))
+  Data Path Delay:        7.459ns  (logic 4.353ns (58.366%)  route 3.105ns (41.634%))
   Logic Levels:           3  (FDCE=1 LUT4=1 OBUF=1)
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
-    SLICE_X3Y80          FDCE                         0.000     0.000 r  Inst_visualizador/Inst_display/bcd_reg[0]/C
-    SLICE_X3Y80          FDCE (Prop_fdce_C_Q)         0.456     0.456 r  Inst_visualizador/Inst_display/bcd_reg[0]/Q
-                         net (fo=6, routed)           1.155     1.611    Inst_visualizador/Inst_display/bcd_reg_n_0_[0]
-    SLICE_X2Y81          LUT4 (Prop_lut4_I0_O)        0.124     1.735 r  Inst_visualizador/Inst_display/seven_seg_OBUF[2]_inst_i_1/O
-                         net (fo=1, routed)           2.066     3.800    seven_seg_OBUF[2]
-    P15                  OBUF (Prop_obuf_I_O)         3.534     7.334 r  seven_seg_OBUF[2]_inst/O
-                         net (fo=0)                   0.000     7.334    seven_seg[2]
-    P15                                                               r  seven_seg[2] (OUT)
+    SLICE_X1Y81          FDCE                         0.000     0.000 r  Inst_visualizador/Inst_display/bcd_reg[1]/C
+    SLICE_X1Y81          FDCE (Prop_fdce_C_Q)         0.456     0.456 r  Inst_visualizador/Inst_display/bcd_reg[1]/Q
+                         net (fo=6, routed)           0.992     1.448    Inst_visualizador/Inst_display/bcd_reg_n_0_[1]
+    SLICE_X0Y81          LUT4 (Prop_lut4_I3_O)        0.152     1.600 r  Inst_visualizador/Inst_display/seven_seg_OBUF[0]_inst_i_1/O
+                         net (fo=1, routed)           2.113     3.713    seven_seg_OBUF[0]
+    L18                  OBUF (Prop_obuf_I_O)         3.745     7.459 r  seven_seg_OBUF[0]_inst/O
+                         net (fo=0)                   0.000     7.459    seven_seg[0]
+    L18                                                               r  seven_seg[0] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 RESET
+                            (input port)
+  Destination:            Inst_fsm/FSM_onehot_curr_state_reg[0]/PRE
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        7.276ns  (logic 1.631ns (22.416%)  route 5.645ns (77.584%))
+  Logic Levels:           2  (IBUF=1 LUT1=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    C12                                               0.000     0.000 r  RESET (IN)
+                         net (fo=0)                   0.000     0.000    RESET
+    C12                  IBUF (Prop_ibuf_I_O)         1.507     1.507 r  RESET_IBUF_inst/O
+                         net (fo=1, routed)           2.328     3.835    Inst_fsm/Inst_timer/RESET_IBUF
+    SLICE_X0Y108         LUT1 (Prop_lut1_I0_O)        0.124     3.959 f  Inst_fsm/Inst_timer/FSM_onehot_curr_state[5]_i_3/O
+                         net (fo=75, routed)          3.317     7.276    Inst_fsm/RESET
+    SLICE_X4Y82          FDPE                                         f  Inst_fsm/FSM_onehot_curr_state_reg[0]/PRE
   -------------------------------------------------------------------    -------------------
 
 
@@ -457,6 +455,23 @@ Slack:                    inf
 
 Min Delay Paths
 --------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 Inst_gestor_entradas/sincronizacion[2].Inst_SYNCHRNZR/sreg_reg[0]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            Inst_gestor_entradas/sincronizacion[2].Inst_SYNCHRNZR/SYNC_OUT_reg_srl2/D
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.241ns  (logic 0.128ns (53.025%)  route 0.113ns (46.975%))
+  Logic Levels:           1  (FDRE=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X3Y79          FDRE                         0.000     0.000 r  Inst_gestor_entradas/sincronizacion[2].Inst_SYNCHRNZR/sreg_reg[0]/C
+    SLICE_X3Y79          FDRE (Prop_fdre_C_Q)         0.128     0.128 r  Inst_gestor_entradas/sincronizacion[2].Inst_SYNCHRNZR/sreg_reg[0]/Q
+                         net (fo=1, routed)           0.113     0.241    Inst_gestor_entradas/sincronizacion[2].Inst_SYNCHRNZR/sreg_reg_n_0_[0]
+    SLICE_X2Y79          SRL16E                                       r  Inst_gestor_entradas/sincronizacion[2].Inst_SYNCHRNZR/SYNC_OUT_reg_srl2/D
+  -------------------------------------------------------------------    -------------------
+
 Slack:                    inf
   Source:                 Inst_gestor_entradas/sincronizacion[0].Inst_EDGEDTCTR/sreg_reg[0]/C
                             (rising edge-triggered cell FDRE)
@@ -509,75 +524,20 @@ Slack:                    inf
   -------------------------------------------------------------------    -------------------
 
 Slack:                    inf
-  Source:                 Inst_gestor_entradas/sincronizacion[1].Inst_EDGEDTCTR/sreg_reg[0]/C
+  Source:                 Inst_gestor_entradas/sincronizacion[3].Inst_SYNCHRNZR/sreg_reg[0]/C
                             (rising edge-triggered cell FDRE)
-  Destination:            Inst_gestor_entradas/sincronizacion[1].Inst_EDGEDTCTR/sreg_reg[1]/D
+  Destination:            Inst_gestor_entradas/sincronizacion[3].Inst_SYNCHRNZR/SYNC_OUT_reg_srl2/D
   Path Group:             (none)
   Path Type:              Min at Fast Process Corner
-  Data Path Delay:        0.290ns  (logic 0.164ns (56.491%)  route 0.126ns (43.509%))
+  Data Path Delay:        0.301ns  (logic 0.141ns (46.773%)  route 0.160ns (53.227%))
   Logic Levels:           1  (FDRE=1)
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
-    SLICE_X2Y79          FDRE                         0.000     0.000 r  Inst_gestor_entradas/sincronizacion[1].Inst_EDGEDTCTR/sreg_reg[0]/C
-    SLICE_X2Y79          FDRE (Prop_fdre_C_Q)         0.164     0.164 r  Inst_gestor_entradas/sincronizacion[1].Inst_EDGEDTCTR/sreg_reg[0]/Q
-                         net (fo=5, routed)           0.126     0.290    Inst_gestor_entradas/sincronizacion[1].Inst_EDGEDTCTR/sreg[0]
-    SLICE_X2Y81          FDRE                                         r  Inst_gestor_entradas/sincronizacion[1].Inst_EDGEDTCTR/sreg_reg[1]/D
-  -------------------------------------------------------------------    -------------------
-
-Slack:                    inf
-  Source:                 Inst_gestor_entradas/sincronizacion[3].Inst_EDGEDTCTR/sreg_reg[0]/C
-                            (rising edge-triggered cell FDRE)
-  Destination:            Inst_gestor_entradas/sincronizacion[3].Inst_EDGEDTCTR/sreg_reg[1]/D
-  Path Group:             (none)
-  Path Type:              Min at Fast Process Corner
-  Data Path Delay:        0.291ns  (logic 0.164ns (56.305%)  route 0.127ns (43.695%))
-  Logic Levels:           1  (FDRE=1)
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-    SLICE_X2Y79          FDRE                         0.000     0.000 r  Inst_gestor_entradas/sincronizacion[3].Inst_EDGEDTCTR/sreg_reg[0]/C
-    SLICE_X2Y79          FDRE (Prop_fdre_C_Q)         0.164     0.164 r  Inst_gestor_entradas/sincronizacion[3].Inst_EDGEDTCTR/sreg_reg[0]/Q
-                         net (fo=2, routed)           0.127     0.291    Inst_gestor_entradas/sincronizacion[3].Inst_EDGEDTCTR/sreg[0]
-    SLICE_X3Y79          FDRE                                         r  Inst_gestor_entradas/sincronizacion[3].Inst_EDGEDTCTR/sreg_reg[1]/D
-  -------------------------------------------------------------------    -------------------
-
-Slack:                    inf
-  Source:                 Inst_fsm/FSM_onehot_curr_state_reg[2]/C
-                            (rising edge-triggered cell FDCE)
-  Destination:            Inst_fsm/FSM_onehot_curr_state_reg[3]/D
-  Path Group:             (none)
-  Path Type:              Min at Fast Process Corner
-  Data Path Delay:        0.298ns  (logic 0.186ns (62.480%)  route 0.112ns (37.520%))
-  Logic Levels:           2  (FDCE=1 LUT2=1)
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-    SLICE_X4Y82          FDCE                         0.000     0.000 r  Inst_fsm/FSM_onehot_curr_state_reg[2]/C
-    SLICE_X4Y82          FDCE (Prop_fdce_C_Q)         0.141     0.141 r  Inst_fsm/FSM_onehot_curr_state_reg[2]/Q
-                         net (fo=11, routed)          0.112     0.253    Inst_contador/q_i_reg[2]_1[0]
-    SLICE_X5Y82          LUT2 (Prop_lut2_I1_O)        0.045     0.298 r  Inst_contador/FSM_onehot_curr_state[3]_i_1/O
-                         net (fo=1, routed)           0.000     0.298    Inst_fsm/FSM_onehot_curr_state_reg[3]_0[0]
-    SLICE_X5Y82          FDCE                                         r  Inst_fsm/FSM_onehot_curr_state_reg[3]/D
-  -------------------------------------------------------------------    -------------------
-
-Slack:                    inf
-  Source:                 Inst_fsm/FSM_onehot_curr_state_reg[2]/C
-                            (rising edge-triggered cell FDCE)
-  Destination:            Inst_fsm/FSM_onehot_curr_state_reg[4]/D
-  Path Group:             (none)
-  Path Type:              Min at Fast Process Corner
-  Data Path Delay:        0.299ns  (logic 0.186ns (62.271%)  route 0.113ns (37.729%))
-  Logic Levels:           2  (FDCE=1 LUT2=1)
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-    SLICE_X4Y82          FDCE                         0.000     0.000 r  Inst_fsm/FSM_onehot_curr_state_reg[2]/C
-    SLICE_X4Y82          FDCE (Prop_fdce_C_Q)         0.141     0.141 r  Inst_fsm/FSM_onehot_curr_state_reg[2]/Q
-                         net (fo=11, routed)          0.113     0.254    Inst_fsm/Q[1]
-    SLICE_X5Y82          LUT2 (Prop_lut2_I0_O)        0.045     0.299 r  Inst_fsm/FSM_onehot_curr_state[4]_i_1/O
-                         net (fo=1, routed)           0.000     0.299    Inst_fsm/FSM_onehot_curr_state[4]_i_1_n_0
-    SLICE_X5Y82          FDCE                                         r  Inst_fsm/FSM_onehot_curr_state_reg[4]/D
+    SLICE_X0Y79          FDRE                         0.000     0.000 r  Inst_gestor_entradas/sincronizacion[3].Inst_SYNCHRNZR/sreg_reg[0]/C
+    SLICE_X0Y79          FDRE (Prop_fdre_C_Q)         0.141     0.141 r  Inst_gestor_entradas/sincronizacion[3].Inst_SYNCHRNZR/sreg_reg[0]/Q
+                         net (fo=1, routed)           0.160     0.301    Inst_gestor_entradas/sincronizacion[3].Inst_SYNCHRNZR/sreg_reg_n_0_[0]
+    SLICE_X2Y79          SRL16E                                       r  Inst_gestor_entradas/sincronizacion[3].Inst_SYNCHRNZR/SYNC_OUT_reg_srl2/D
   -------------------------------------------------------------------    -------------------
 
 Slack:                    inf
@@ -603,32 +563,66 @@ Slack:                    inf
   Destination:            Inst_gestor_entradas/sincronizacion[3].Inst_EDGEDTCTR/sreg_reg[2]/D
   Path Group:             (none)
   Path Type:              Min at Fast Process Corner
-  Data Path Delay:        0.318ns  (logic 0.128ns (40.268%)  route 0.190ns (59.732%))
+  Data Path Delay:        0.322ns  (logic 0.141ns (43.738%)  route 0.181ns (56.262%))
   Logic Levels:           1  (FDRE=1)
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
-    SLICE_X3Y79          FDRE                         0.000     0.000 r  Inst_gestor_entradas/sincronizacion[3].Inst_EDGEDTCTR/sreg_reg[1]/C
-    SLICE_X3Y79          FDRE (Prop_fdre_C_Q)         0.128     0.128 r  Inst_gestor_entradas/sincronizacion[3].Inst_EDGEDTCTR/sreg_reg[1]/Q
-                         net (fo=2, routed)           0.190     0.318    Inst_gestor_entradas/sincronizacion[3].Inst_EDGEDTCTR/sreg[1]
-    SLICE_X3Y79          FDRE                                         r  Inst_gestor_entradas/sincronizacion[3].Inst_EDGEDTCTR/sreg_reg[2]/D
+    SLICE_X3Y80          FDRE                         0.000     0.000 r  Inst_gestor_entradas/sincronizacion[3].Inst_EDGEDTCTR/sreg_reg[1]/C
+    SLICE_X3Y80          FDRE (Prop_fdre_C_Q)         0.141     0.141 r  Inst_gestor_entradas/sincronizacion[3].Inst_EDGEDTCTR/sreg_reg[1]/Q
+                         net (fo=2, routed)           0.181     0.322    Inst_gestor_entradas/sincronizacion[3].Inst_EDGEDTCTR/sreg[1]
+    SLICE_X3Y80          FDRE                                         r  Inst_gestor_entradas/sincronizacion[3].Inst_EDGEDTCTR/sreg_reg[2]/D
   -------------------------------------------------------------------    -------------------
 
 Slack:                    inf
-  Source:                 Inst_gestor_entradas/sincronizacion[3].Inst_SYNCHRNZR/sreg_reg[0]/C
-                            (rising edge-triggered cell FDRE)
-  Destination:            Inst_gestor_entradas/sincronizacion[3].Inst_SYNCHRNZR/SYNC_OUT_reg_srl2/D
+  Source:                 Inst_fsm/chip_enable_reg/G
+                            (positive level-sensitive latch)
+  Destination:            Inst_fsm/Inst_timer/count_reg[0]/CE
   Path Group:             (none)
   Path Type:              Min at Fast Process Corner
-  Data Path Delay:        0.331ns  (logic 0.164ns (49.565%)  route 0.167ns (50.435%))
-  Logic Levels:           1  (FDRE=1)
+  Data Path Delay:        0.335ns  (logic 0.158ns (47.155%)  route 0.177ns (52.845%))
+  Logic Levels:           1  (LDCE=1)
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
-    SLICE_X2Y81          FDRE                         0.000     0.000 r  Inst_gestor_entradas/sincronizacion[3].Inst_SYNCHRNZR/sreg_reg[0]/C
-    SLICE_X2Y81          FDRE (Prop_fdre_C_Q)         0.164     0.164 r  Inst_gestor_entradas/sincronizacion[3].Inst_SYNCHRNZR/sreg_reg[0]/Q
-                         net (fo=1, routed)           0.167     0.331    Inst_gestor_entradas/sincronizacion[3].Inst_SYNCHRNZR/sreg_reg_n_0_[0]
-    SLICE_X2Y79          SRL16E                                       r  Inst_gestor_entradas/sincronizacion[3].Inst_SYNCHRNZR/SYNC_OUT_reg_srl2/D
+    SLICE_X4Y83          LDCE                         0.000     0.000 r  Inst_fsm/chip_enable_reg/G
+    SLICE_X4Y83          LDCE (EnToQ_ldce_G_Q)        0.158     0.158 r  Inst_fsm/chip_enable_reg/Q
+                         net (fo=33, routed)          0.177     0.335    Inst_fsm/Inst_timer/chip_enable
+    SLICE_X0Y83          FDCE                                         r  Inst_fsm/Inst_timer/count_reg[0]/CE
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 Inst_fsm/chip_enable_reg/G
+                            (positive level-sensitive latch)
+  Destination:            Inst_fsm/Inst_timer/count_reg[1]/CE
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.335ns  (logic 0.158ns (47.155%)  route 0.177ns (52.845%))
+  Logic Levels:           1  (LDCE=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X4Y83          LDCE                         0.000     0.000 r  Inst_fsm/chip_enable_reg/G
+    SLICE_X4Y83          LDCE (EnToQ_ldce_G_Q)        0.158     0.158 r  Inst_fsm/chip_enable_reg/Q
+                         net (fo=33, routed)          0.177     0.335    Inst_fsm/Inst_timer/chip_enable
+    SLICE_X0Y83          FDCE                                         r  Inst_fsm/Inst_timer/count_reg[1]/CE
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 Inst_fsm/chip_enable_reg/G
+                            (positive level-sensitive latch)
+  Destination:            Inst_fsm/Inst_timer/count_reg[2]/CE
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.335ns  (logic 0.158ns (47.155%)  route 0.177ns (52.845%))
+  Logic Levels:           1  (LDCE=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X4Y83          LDCE                         0.000     0.000 r  Inst_fsm/chip_enable_reg/G
+    SLICE_X4Y83          LDCE (EnToQ_ldce_G_Q)        0.158     0.158 r  Inst_fsm/chip_enable_reg/Q
+                         net (fo=33, routed)          0.177     0.335    Inst_fsm/Inst_timer/chip_enable
+    SLICE_X0Y83          FDCE                                         r  Inst_fsm/Inst_timer/count_reg[2]/CE
   -------------------------------------------------------------------    -------------------
 
 

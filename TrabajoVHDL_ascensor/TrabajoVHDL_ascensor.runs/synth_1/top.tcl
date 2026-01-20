@@ -70,6 +70,8 @@ proc create_report { reportName command } {
   }
 }
 OPTRACE "synth_1" START { ROLLUP_AUTO }
+set_param chipscope.maxJobs 2
+set_param xicom.use_bs_reader 1
 OPTRACE "Creating in-memory project" START { }
 create_project -in_memory -part xc7a100tcsg324-1
 
@@ -112,6 +114,8 @@ read_xdc E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL_ascensor/TrabajoVHD
 set_property used_in_implementation false [get_files E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL_ascensor/TrabajoVHDL_ascensor.srcs/constrs_1/imports/XILINX/Nexys4DDR_Master.xdc]
 
 set_param ips.enableIPCacheLiteLoad 1
+
+read_checkpoint -auto_incremental -incremental E:/RepositorioGithub/TrabajoSED_Grupo30/TrabajoVHDL_ascensor/TrabajoVHDL_ascensor.srcs/utils_1/imports/synth_1/top.dcp
 close [open __synthesis_is_running__ w]
 
 OPTRACE "synth_design" START { }
