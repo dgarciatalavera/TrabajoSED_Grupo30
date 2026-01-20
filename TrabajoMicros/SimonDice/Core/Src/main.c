@@ -107,7 +107,7 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin){
 	num_botones++;
 }
 
-int Entrada_usuario_comprobar(uint16_t time_limite,uint16_t Long_sec) {
+int Comprobar_entrada_jugador(uint16_t time_limite,uint16_t Long_sec) {
 	time_transcurrido=0;
     timer_flag = 0;
     num_botones=0;
@@ -156,7 +156,7 @@ void Generar_secuenciar_y_mostrar_nivel_1(void)
 {
     srand(HAL_GetTick());
     for (int j= 0; j < 3; j++) {
-        secuencia_simon[j] = rand() % 3+1;
+        secuencia_simon[j] = rand() % 4;
     }
     flag=1;
         for (int i = 0; i < 3; i++) {
@@ -172,7 +172,7 @@ void Generar_secuenciar_y_mostrar_nivel_2(void)
 {
     srand(HAL_GetTick());
     for (int j= 0; j < 5; j++) {
-        secuencia_simon[j] = rand() % 3+1;
+        secuencia_simon[j] = rand() % 4;
     }
     flag=1;
         for (int i = 0; i < 5; i++) {
@@ -188,7 +188,7 @@ void Generar_secuenciar_y_mostrar_nivel_3(void)
 {
     srand(HAL_GetTick());
     for (int j= 0; j < 6; j++) {
-        secuencia_simon[j] = rand() % 3+1;
+        secuencia_simon[j] = rand() % 4;
     }
     flag=1;
         for (int i = 0; i < 6; i++) {
@@ -212,7 +212,7 @@ int Secuencia_Comprobar(void)
 }
 
 
-void Nivel_1_Jugar(void) {
+void Nivel_1_jugar(void) {
 
 	  HAL_GPIO_WritePin(GPIOD, GPIO_PIN_12, GPIO_PIN_RESET);
 	HAL_Delay(600);
@@ -259,7 +259,7 @@ void Nivel_1_Jugar(void) {
     }
 }
 
-void Nivel_2_Jugar(void) {
+void Nivel_2_jugar(void) {
 
 	 HAL_GPIO_WritePin(GPIOD, GPIO_PIN_12 | GPIO_PIN_13, GPIO_PIN_RESET);
 	HAL_Delay(600);
@@ -306,7 +306,7 @@ void Nivel_2_Jugar(void) {
     }
 }
 
-void Nivel_3_Jugar(void) {
+void Nivel_3_jugar(void) {
 
 	 HAL_GPIO_WritePin(GPIOD, GPIO_PIN_12 | GPIO_PIN_13 | GPIO_PIN_14, GPIO_PIN_RESET);
 	HAL_Delay(600);
@@ -541,7 +541,7 @@ static void MX_GPIO_Init(void)
 
   /*Configure GPIO pins : PB12 PB13 PB14 PB15 */
   GPIO_InitStruct.Pin = GPIO_PIN_12|GPIO_PIN_13|GPIO_PIN_14|GPIO_PIN_15;
-  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
@@ -551,6 +551,10 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOD, &GPIO_InitStruct);
+
+  /* EXTI interrupt init*/
+  HAL_NVIC_SetPriority(EXTI15_10_IRQn, 0, 0);
+  HAL_NVIC_EnableIRQ(EXTI15_10_IRQn);
 
 /* USER CODE BEGIN MX_GPIO_Init_2 */
 /* USER CODE END MX_GPIO_Init_2 */
