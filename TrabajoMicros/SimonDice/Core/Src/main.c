@@ -31,7 +31,8 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-#define Long_sec 6
+
+#define MY_LONG_SEC 6
 
 /* USER CODE END PD */
 
@@ -48,8 +49,8 @@ volatile uint8_t flag=0;
 volatile uint8_t num_botones=0;
 volatile uint8_t flag_correcto=0;
 volatile uint8_t flag_incorrecto=0;
-uint8_t secuencia_simon[Long_sec];
-uint8_t secuencia_jugador[Long_sec];
+uint8_t secuencia_simon[MY_LONG_SEC];
+uint8_t secuencia_jugador[MY_LONG_SEC];
 volatile uint8_t timer_flag = 0;
 uint16_t time_transcurrido = 0;
 uint16_t valor;
@@ -65,7 +66,7 @@ void Nivel_1_jugar(void);
 void Nivel_2_jugar(void);
 void Nivel_3_jugar(void);
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim);
-int Comprobar_entrada_jugador(uint16_t time_limite,uint16_t Long_sec);
+int Comprobar_entrada_jugador(uint16_t time_limite,uint16_t MY_LONG_SEC);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -107,7 +108,7 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin){
 	num_botones++;
 }
 
-int Comprobar_entrada_jugador(uint16_t time_limite,uint16_t Long_sec) {
+int Comprobar_entrada_jugador(uint16_t time_limite,uint16_t MY_LONG_SEC) {
 	time_transcurrido=0;
     timer_flag = 0;
     num_botones=0;
@@ -115,7 +116,7 @@ int Comprobar_entrada_jugador(uint16_t time_limite,uint16_t Long_sec) {
     HAL_TIM_Base_Start_IT(&htim2);
 
     while (time_transcurrido < time_limite) {
-    	if (num_botones >= Long_sec) {
+    	if (num_botones >= MY_LONG_SEC) {
     	                HAL_TIM_Base_Stop_IT(&htim2);
     	                return 0;
     	            }
@@ -203,7 +204,7 @@ void Generar_secuenciar_y_mostrar_nivel_3(void)
 
 int Secuencia_Comprobar(void)
 {
-    for (int i = 0; i < Long_sec; i++) {
+    for (int i = 0; i < MY_LONG_SEC; i++) {
         if (secuencia_jugador[i] != secuencia_simon[i]) {
             return 0;
         }
